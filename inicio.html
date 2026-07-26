@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Vapers - Productos</title>
+  <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+        .navbar {
+            background: #181c24;
+            color: #fff;
+            padding: 0.5em 2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .navbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5em;
+            margin-right: 2em;
+        }
+        .navbar-logo img {
+            height: 36px;
+            width: 36px;
+            object-fit: contain;
+        }
+        .navbar-logo span {
+            font-size: 1.3em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5em;
+        }
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5em 1.2em;
+            border-radius: 6px;
+            font-size: 1.05em;
+            font-weight: 500;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+        .navbar a.active, .navbar a:hover {
+            background: #23283a;
+            color: #ffd700;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        }
+        .container {
+            display: flex;
+            margin: 2em;
+            gap: 2em;
+        }
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1em;
+            background: #fff;
+            border-radius: 8px;
+            padding: 1em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            min-width: 250px;
+        }
+        .product-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5em;
+            margin: 0;
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 1em 0.5em;
+            transition: background 0.2s, box-shadow 0.2s;
+            background: #fafafa;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+            border: 1px solid #e0e0e0;
+        }
+        .product-item:hover, .product-item.selected {
+            background: #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+        }
+        .product-item img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 0.5em;
+        }
+        .product-item span {
+            text-align: center;
+            font-size: 1em;
+            color: #333;
+            font-weight: 500;
+        }
+        .product-details {
+            flex: 1;
+            background: #fff;
+            border-radius: 8px;
+            padding: 2em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 300px;
+        }
+        .product-details img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1em;
+        }
+        .product-details h2 {
+            margin: 0.5em 0;
+        }
+        .product-details p {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-logo">
+            <img src="https://img.icons8.com/fluency/48/vape.png" alt="Logo Vape">
+            <span>Vapers</span>
+        </div>
+        <div class="navbar-links">
+            <a href="inicio.html" class="active">Inicio</a>
+            <a href="#">Productos</a>
+            <a href="#">Ofertas</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+    <div class="container" style="flex-direction: column; gap: 1.5em;">
+        <div class="product-list" id="productList">
+            <!-- Productos se llenan con JS -->
+        </div>
+        <div class="product-details" id="productDetails">
+            <p>Selecciona un producto para ver los detalles.</p>
+        </div>
+    </div>
+    <script>
+        const productos = [
+            {
+                nombre: "Vaper Classic",
+                imagen: "vape prueA.png",
+                miniatura: "https://via.placeholder.com/48x48?text=VC",
+                descripcion: "Un vaper clásico, ideal para principiantes. Sabor suave y batería duradera."
+            },
+            {
+                nombre: "Vaper Pro Max",
+                imagen: "https://via.placeholder.com/200x200?text=Vaper+Pro+Max",
+                miniatura: "https://via.placeholder.com/48x48?text=PM",
+                descripcion: "Potencia máxima y gran variedad de sabores. Perfecto para expertos."
+            },
+            {
+                nombre: "Vaper Mini",
+                imagen: "https://via.placeholder.com/200x200?text=Vaper+Mini",
+                miniatura: "https://via.placeholder.com/48x48?text=VM",
+                descripcion: "Compacto y fácil de llevar. Ideal para uso diario y discreto."
+            }, 
+            {
+                nombre: "Vaper Classic",
+                imagen: "vape prueA.png",
+                miniatura: "https://via.placeholder.com/48x48?text=VC",
+                descripcion: "Un vaper clásico, ideal para principiantes. Sabor suave y batería duradera."
+            },
+             {
+                nombre: "Vaper Classic",
+                imagen: "vape prueA.png",
+                miniatura: "https://via.placeholder.com/48x48?text=VC",
+                descripcion: "Un vaper clásico, ideal para principiantes. Sabor suave y batería duradera."
+            },
+             {
+                nombre: "Vaper Classic",
+                imagen: "vape prueA.png",
+                miniatura: "https://via.placeholder.com/48x48?text=VC",
+                descripcion: "Un vaper clásico, ideal para principiantes. Sabor suave y batería duradera."
+            },
+             {
+                nombre: "Vaper Classic",
+                imagen: "vape prueA.png",
+                miniatura: "https://via.placeholder.com/48x48?text=VC",
+                descripcion: "Un vaper clásico, ideal para principiantes. Sabor suave y batería duradera."
+            },
+        ];
+
+        const productList = document.getElementById('productList');
+        const productDetails = document.getElementById('productDetails');
+
+        function mostrarDetalles(index) {
+            // Quitar selección previa
+            document.querySelectorAll('.product-item').forEach((el, i) => {
+                el.classList.toggle('selected', i === index);
+            });
+            const p = productos[index];
+            productDetails.innerHTML = `
+                <img src="${p.imagen}" alt="${p.nombre}">
+                <h2>${p.nombre}</h2>
+                <p>${p.descripcion}</p>
+            `;
+        }
+
+        // Renderizar lista de productos
+        productos.forEach((p, i) => {
+            const item = document.createElement('div');
+            item.className = 'product-item';
+            item.innerHTML = `
+                <img src="${p.miniatura}" alt="${p.nombre}">
+                <span>${p.nombre}</span>
+            `;
+            item.onclick = () => mostrarDetalles(i);
+            productList.appendChild(item);
+        });
+    </script>
+</body>
+</html></div>
